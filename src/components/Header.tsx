@@ -40,7 +40,7 @@ const Header = () => {
             <a
               key={link.href}
               href={link.href}
-              className="text-sm font-medium text-foreground/80 hover:text-primary transition-colors"
+              className="nav-link text-sm font-medium text-foreground/80 hover:text-primary transition-colors pb-1"
             >
               {link.label}
             </a>
