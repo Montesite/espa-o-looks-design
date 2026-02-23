@@ -1,0 +1,56 @@
+import { ShieldCheck, Leaf, TrendingUp, HeartHandshake } from "lucide-react";
+
+const values = [
+  {
+    icon: ShieldCheck,
+    title: "Estilo e qualidade",
+    description: "Produtos que refletem as últimas tendências, feitos com materiais de alta qualidade.",
+  },
+  {
+    icon: HeartHandshake,
+    title: "Atendimento ao cliente",
+    description: "Satisfação do cliente em primeiro lugar, com atendimento personalizado e acolhedor.",
+  },
+  {
+    icon: Leaf,
+    title: "Sustentabilidade",
+    description: "Compromisso com práticas sustentáveis em todos os aspectos do negócio.",
+  },
+  {
+    icon: TrendingUp,
+    title: "Inovação",
+    description: "Sempre atualizados com as últimas tendências e tecnologias para experiências inovadoras.",
+  },
+];
+
+const Values = () => {
+  return (
+    <section id="valores" className="py-20">
+      <div className="container mx-auto px-4">
+        <div className="text-center mb-12">
+          <h2 className="font-display text-3xl md:text-4xl font-bold text-foreground mb-4">
+            Nossos valores
+          </h2>
+          <div className="w-16 h-1 bg-primary mx-auto rounded-full" />
+        </div>
+
+        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          {values.map((v) => (
+            <div
+              key={v.title}
+              className="bg-card border border-border rounded-lg p-6 text-center hover:shadow-elegant hover:-translate-y-1 transition-all duration-300"
+            >
+              <div className="w-12 h-12 rounded-full bg-secondary flex items-center justify-center mx-auto mb-4">
+                <v.icon className="text-primary" size={22} />
+              </div>
+              <h3 className="font-display text-lg font-semibold text-foreground mb-2">{v.title}</h3>
+              <p className="text-muted-foreground text-sm leading-relaxed">{v.description}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+};
+
+export default Values;
