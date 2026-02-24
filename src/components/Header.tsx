@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { Menu, X, Instagram } from "lucide-react";
-import { useLocation } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 import logo from "@/assets/logo.png";
 
 const navLinks = [
@@ -16,12 +16,28 @@ const navLinks = [
 const Header = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const location = useLocation();
+  const navigate = useNavigate();
+  const isHome = location.pathname === "/";
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 20);
     window.addEventListener("scroll", onScroll);
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
+
+  const handleClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
+    if (href.startsWith("#")) {
+      e.preventDefault();
+      if (isHome) {
+        const el = document.querySelector(href);
+        el?.scrollIntoView({ behavior: "smooth" });
+      } else {
+        navigate("/" + href);
+      }
+    }
+    setIsOpen(false);
+  };
 
   return (
     <header
@@ -32,15 +48,21 @@ const Header = () => {
       }`}
     >
       <div className="container mx-auto px-4 flex items-center justify-between h-16 md:h-20">
-        <a href="#inicio" className="flex items-center gap-2">
+        <a
+          href="/"
+          onClick={(e) => { e.preventDefault(); navigate("/"); }}
+          className="flex items-center gap-2"
+        >
           <img src={logo} alt="Logo Espaço Looks" className="h-10 md:h-14 w-auto" />
         </a>
+
         {/* Desktop Nav */}
         <nav className="hidden md:flex items-center gap-8" aria-label="Menu principal">
           {navLinks.map((link) => (
             <a
               key={link.href}
-              href={link.href}
+              href={link.href.startsWith("#") ? (isHome ? link.href : "/" + link.href) : link.href}
+              onClick={(e) => handleClick(e, link.href)}
               className="nav-link text-sm font-medium text-foreground/80 hover:text-primary transition-colors pb-1"
             >
               {link.label}
@@ -74,9 +96,9 @@ const Header = () => {
             {navLinks.map((link) => (
               <a
                 key={link.href}
-                href={link.href}
+                href={link.href.startsWith("#") ? (isHome ? link.href : "/" + link.href) : link.href}
+                onClick={(e) => handleClick(e, link.href)}
                 className="text-sm font-medium text-foreground/80 hover:text-primary py-2 transition-colors"
-                onClick={() => setIsOpen(false)}
               >
                 {link.label}
               </a>
