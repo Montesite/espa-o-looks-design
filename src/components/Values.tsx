@@ -1,5 +1,6 @@
 import { ShieldCheck, Leaf, TrendingUp, HeartHandshake } from "lucide-react";
 import { useScrollAnimation } from "@/hooks/use-scroll-animation";
+import bgValues from "@/assets/bg-values.jpg";
 
 const values = [
   {
@@ -29,15 +30,23 @@ const Values = () => {
   const cardsAnim = useScrollAnimation();
 
   return (
-    <section id="valores" className="py-20">
-      <div className="container mx-auto px-4">
+    <section id="valores" className="relative py-20 overflow-hidden">
+      <img
+        src={bgValues}
+        alt=""
+        aria-hidden="true"
+        className="absolute inset-0 w-full h-full object-cover"
+        loading="lazy"
+      />
+      <div className="absolute inset-0 bg-foreground/85" />
+      <div className="relative z-10 container mx-auto px-4">
         <div
           ref={titleAnim.ref}
           className={`text-center mb-12 transition-all duration-700 ${
             titleAnim.isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
           }`}
         >
-          <h2 className="font-display text-3xl md:text-4xl font-bold text-foreground mb-4">
+          <h2 className="font-display text-3xl md:text-4xl font-bold text-primary-foreground mb-4">
             Nossos valores
           </h2>
           <div className="w-16 h-1 bg-primary mx-auto rounded-full" />
@@ -47,16 +56,16 @@ const Values = () => {
           {values.map((v, i) => (
             <div
               key={v.title}
-              className={`bg-card border border-border rounded-lg p-6 text-center hover:shadow-elegant hover:-translate-y-2 group transition-all duration-500 ${
+              className={`bg-card/10 backdrop-blur-sm border border-primary-foreground/20 rounded-lg p-6 text-center hover:bg-card/20 hover:-translate-y-2 group transition-all duration-500 ${
                 cardsAnim.isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"
               }`}
               style={{ transitionDelay: cardsAnim.isVisible ? `${i * 120}ms` : "0ms" }}
             >
-              <div className="w-12 h-12 rounded-full bg-secondary flex items-center justify-center mx-auto mb-4 group-hover:scale-110 group-hover:bg-primary transition-all duration-300">
-                <v.icon className="text-primary group-hover:text-primary-foreground transition-colors duration-300" size={22} />
+              <div className="w-12 h-12 rounded-full bg-primary/20 flex items-center justify-center mx-auto mb-4 group-hover:scale-110 group-hover:bg-primary transition-all duration-300">
+                <v.icon className="text-primary-foreground group-hover:text-primary-foreground transition-colors duration-300" size={22} />
               </div>
-              <h3 className="font-display text-lg font-semibold text-foreground mb-2">{v.title}</h3>
-              <p className="text-muted-foreground text-sm leading-relaxed">{v.description}</p>
+              <h3 className="font-display text-lg font-semibold text-primary-foreground mb-2">{v.title}</h3>
+              <p className="text-primary-foreground/70 text-sm leading-relaxed">{v.description}</p>
             </div>
           ))}
         </div>

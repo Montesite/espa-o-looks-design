@@ -1,5 +1,6 @@
 import { Heart, Users, Sparkles } from "lucide-react";
 import { useScrollAnimation } from "@/hooks/use-scroll-animation";
+import bgAbout from "@/assets/bg-about.jpg";
 
 const cards = [
   {
@@ -25,8 +26,16 @@ const About = () => {
   const cardsAnim = useScrollAnimation();
 
   return (
-    <section id="sobre" className="py-20 bg-section-alt">
-      <div className="container mx-auto px-4">
+    <section id="sobre" className="relative py-20 overflow-hidden">
+      <img
+        src={bgAbout}
+        alt=""
+        aria-hidden="true"
+        className="absolute inset-0 w-full h-full object-cover"
+        loading="lazy"
+      />
+      <div className="absolute inset-0 bg-background/90" />
+      <div className="relative z-10 container mx-auto px-4">
         <div
           ref={titleAnim.ref}
           className={`text-center mb-12 transition-all duration-700 ${
@@ -57,7 +66,7 @@ const About = () => {
           {cards.map((item, i) => (
             <div
               key={item.title}
-              className={`bg-card rounded-lg p-8 text-center shadow-elegant hover:-translate-y-2 hover:shadow-xl transition-all duration-500 ${
+              className={`bg-card/80 backdrop-blur-sm rounded-lg p-8 text-center shadow-elegant hover:-translate-y-2 hover:shadow-xl transition-all duration-500 ${
                 cardsAnim.isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"
               }`}
               style={{ transitionDelay: cardsAnim.isVisible ? `${i * 150}ms` : "0ms" }}
