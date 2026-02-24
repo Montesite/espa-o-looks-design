@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import { Menu, X, Instagram } from "lucide-react";
+import { useLocation } from "react-router-dom";
 import logo from "@/assets/logo.png";
 
 const navLinks = [
@@ -9,6 +10,7 @@ const navLinks = [
   { label: "Valores", href: "#valores" },
   { label: "Localização", href: "#localizacao" },
   { label: "Contato", href: "#contato" },
+  { label: "Vitrine", href: "/vitrine" },
 ];
 
 const Header = () => {
@@ -33,7 +35,6 @@ const Header = () => {
         <a href="#inicio" className="flex items-center gap-2">
           <img src={logo} alt="Logo Espaço Looks" className="h-10 md:h-14 w-auto" />
         </a>
-
         {/* Desktop Nav */}
         <nav className="hidden md:flex items-center gap-8" aria-label="Menu principal">
           {navLinks.map((link) => (
