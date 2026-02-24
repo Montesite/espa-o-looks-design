@@ -24,7 +24,7 @@ const Location = () => {
             titleAnim.isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
           }`}
         >
-          <h2 className="font-display text-3xl md:text-4xl font-bold mb-4 text-foreground">
+          <h2 className="font-display text-3xl md:text-4xl font-bold mb-4 text-primary-foreground">
             Localização e contato
           </h2>
           <div className="w-16 h-1 bg-primary mx-auto rounded-full" />
