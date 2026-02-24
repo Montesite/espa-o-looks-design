@@ -3,22 +3,22 @@ import { useScrollAnimation } from "@/hooks/use-scroll-animation";
 import bgAbout from "@/assets/bg-about.jpg";
 
 const cards = [
-  {
-    icon: Heart,
-    title: "Missão",
-    text: "Proporcionar experiências de moda únicas e personalizadas, oferecendo roupas e acessórios de alta qualidade que inspiram confiança e estilo aos nossos clientes.",
-  },
-  {
-    icon: Sparkles,
-    title: "Visão",
-    text: "Ser a referência em moda na cidade, reconhecida pela excelência no atendimento, inovação e compromisso com a sustentabilidade.",
-  },
-  {
-    icon: Users,
-    title: "Valores",
-    text: "Estilo e qualidade, atendimento ao cliente, sustentabilidade e inovação em todos os aspectos do nosso negócio.",
-  },
-];
+{
+  icon: Heart,
+  title: "Missão",
+  text: "Proporcionar experiências de moda únicas e personalizadas, oferecendo roupas e acessórios de alta qualidade que inspiram confiança e estilo aos nossos clientes."
+},
+{
+  icon: Sparkles,
+  title: "Visão",
+  text: "Ser a referência em moda na cidade, reconhecida pela excelência no atendimento, inovação e compromisso com a sustentabilidade."
+},
+{
+  icon: Users,
+  title: "Valores",
+  text: "Estilo e qualidade, atendimento ao cliente, sustentabilidade e inovação em todos os aspectos do nosso negócio."
+}];
+
 
 const About = () => {
   const titleAnim = useScrollAnimation();
@@ -30,16 +30,16 @@ const About = () => {
       <div
         className="absolute inset-0 bg-cover bg-center bg-fixed"
         style={{ backgroundImage: `url(${bgAbout})` }}
-        aria-hidden="true"
-      />
+        aria-hidden="true" />
+
       <div className="absolute inset-0 bg-background/90" />
       <div className="relative z-10 container mx-auto px-4">
         <div
           ref={titleAnim.ref}
           className={`text-center mb-12 transition-all duration-700 ${
-            titleAnim.isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
-          }`}
-        >
+          titleAnim.isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"}`
+          }>
+
           <h2 className="font-display text-3xl md:text-4xl font-bold text-foreground mb-4">
             Nossa história
           </h2>
@@ -49,26 +49,26 @@ const About = () => {
         <div
           ref={textAnim.ref}
           className={`max-w-3xl mx-auto text-center mb-16 transition-all duration-700 delay-200 ${
-            textAnim.isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
-          }`}
-        >
-          <p className="text-muted-foreground leading-relaxed text-lg">
+          textAnim.isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"}`
+          }>
+
+          <p className="leading-relaxed text-lg text-foreground">
             Espaço Looks foi fundada em 2026 por Paulo e seus filhos, Andressa e Débora, com o objetivo de criar um espaço único e acolhedor para os amantes de moda e estilo. A ideia surgiu da paixão compartilhada pela família em oferecer produtos de alta qualidade e um atendimento personalizado, tornando a experiência de compra inesquecível.
           </p>
-          <p className="text-muted-foreground leading-relaxed text-lg mt-4">
+          <p className="leading-relaxed text-lg mt-4 text-foreground">
             Com uma equipe dedicada e apaixonada, Espaço Looks se compromete a ser mais do que apenas uma loja, mas um ponto de encontro para aqueles que buscam expressar seu estilo e personalidade através da moda.
           </p>
         </div>
 
         <div ref={cardsAnim.ref} className="grid md:grid-cols-3 gap-8">
-          {cards.map((item, i) => (
-            <div
-              key={item.title}
-              className={`bg-card/80 backdrop-blur-sm rounded-lg p-8 text-center shadow-elegant hover:-translate-y-2 hover:shadow-xl transition-all duration-500 ${
-                cardsAnim.isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"
-              }`}
-              style={{ transitionDelay: cardsAnim.isVisible ? `${i * 150}ms` : "0ms" }}
-            >
+          {cards.map((item, i) =>
+          <div
+            key={item.title}
+            className={`bg-card/80 backdrop-blur-sm rounded-lg p-8 text-center shadow-elegant hover:-translate-y-2 hover:shadow-xl transition-all duration-500 ${
+            cardsAnim.isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"}`
+            }
+            style={{ transitionDelay: cardsAnim.isVisible ? `${i * 150}ms` : "0ms" }}>
+
               <div className="w-14 h-14 rounded-full bg-secondary flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform">
                 <item.icon className="text-primary" size={24} />
               </div>
@@ -77,11 +77,11 @@ const About = () => {
               </h3>
               <p className="text-muted-foreground text-sm leading-relaxed">{item.text}</p>
             </div>
-          ))}
+          )}
         </div>
       </div>
-    </section>
-  );
+    </section>);
+
 };
 
 export default About;
