@@ -31,12 +31,10 @@ const Values = () => {
 
   return (
     <section id="valores" className="relative py-20 overflow-hidden">
-      <img
-        src={bgValues}
-        alt=""
+      <div
+        className="absolute inset-0 bg-cover bg-center bg-fixed"
+        style={{ backgroundImage: `url(${bgValues})` }}
         aria-hidden="true"
-        className="absolute inset-0 w-full h-full object-cover"
-        loading="lazy"
       />
       <div className="absolute inset-0 bg-foreground/85" />
       <div className="relative z-10 container mx-auto px-4">
