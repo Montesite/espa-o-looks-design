@@ -1,4 +1,5 @@
-import { ChevronDown } from "lucide-react";
+import { ChevronDown, ShoppingBag } from "lucide-react";
+import { Link } from "react-router-dom";
 import heroBg from "@/assets/hero-bg.jpg";
 import FloatingShapes from "./FloatingShapes";
 
@@ -47,6 +48,13 @@ const Hero = () => {
           >
             Nossos produtos
           </a>
+          <Link
+            to="/vitrine"
+            className="inline-flex items-center justify-center gap-2 px-8 py-3 rounded-md bg-gold text-gold-foreground font-medium hover:bg-gold/90 hover:scale-105 hover:shadow-lg hover:shadow-gold/30 transition-all duration-300"
+          >
+            <ShoppingBag size={18} />
+            Ver vitrine
+          </Link>
         </div>
       </div>
 
