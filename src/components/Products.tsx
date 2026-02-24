@@ -3,6 +3,7 @@ import productsMen from "@/assets/products-men.jpg";
 import productsKids from "@/assets/products-kids.jpg";
 import productsAccessories from "@/assets/products-accessories.jpg";
 import { useScrollAnimation } from "@/hooks/use-scroll-animation";
+import FloatingShapes from "./FloatingShapes";
 
 const categories = [
   {
@@ -32,8 +33,9 @@ const Products = () => {
   const gridAnim = useScrollAnimation();
 
   return (
-    <section id="produtos" className="py-20">
-      <div className="container mx-auto px-4">
+    <section id="produtos" className="relative py-20 overflow-hidden">
+      <FloatingShapes count={8} color="primary" className="opacity-30" />
+      <div className="container mx-auto px-4 relative z-10">
         <div
           ref={titleAnim.ref}
           className={`text-center mb-12 transition-all duration-700 ${
@@ -53,7 +55,7 @@ const Products = () => {
           {categories.map((cat, i) => (
             <div
               key={cat.title}
-              className={`group relative rounded-lg overflow-hidden shadow-elegant hover:-translate-y-2 hover:shadow-xl transition-all duration-500 ${
+              className={`group relative rounded-lg overflow-hidden shadow-elegant hover:-translate-y-3 hover:shadow-xl transition-all duration-500 cursor-pointer ${
                 gridAnim.isVisible ? "opacity-100 translate-y-0 scale-100" : "opacity-0 translate-y-10 scale-95"
               }`}
               style={{ transitionDelay: gridAnim.isVisible ? `${i * 120}ms` : "0ms" }}
@@ -66,6 +68,8 @@ const Products = () => {
                   loading="lazy"
                 />
               </div>
+              {/* Shine effect overlay */}
+              <div className="shine-effect absolute inset-0 overflow-hidden" />
               <div className="absolute inset-0 bg-gradient-to-t from-foreground/80 via-foreground/20 to-transparent opacity-80 group-hover:opacity-90 transition-opacity duration-300 flex items-end p-6">
                 <div className="translate-y-2 group-hover:translate-y-0 transition-transform duration-300">
                   <h3 className="font-display text-xl font-semibold text-primary-foreground mb-1">
@@ -76,6 +80,8 @@ const Products = () => {
                   </p>
                 </div>
               </div>
+              {/* Glow border on hover */}
+              <div className="absolute inset-0 rounded-lg border-2 border-transparent group-hover:border-primary/40 transition-colors duration-500" />
             </div>
           ))}
         </div>

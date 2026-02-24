@@ -1,6 +1,7 @@
 import { ShieldCheck, Leaf, TrendingUp, HeartHandshake } from "lucide-react";
 import { useScrollAnimation } from "@/hooks/use-scroll-animation";
 import bgValues from "@/assets/bg-values.jpg";
+import FloatingShapes from "./FloatingShapes";
 
 const values = [
   {
@@ -37,6 +38,8 @@ const Values = () => {
         aria-hidden="true"
       />
       <div className="absolute inset-0 bg-foreground/85" />
+      <FloatingShapes count={10} color="primary-foreground" className="opacity-20" />
+
       <div className="relative z-10 container mx-auto px-4">
         <div
           ref={titleAnim.ref}
@@ -54,12 +57,12 @@ const Values = () => {
           {values.map((v, i) => (
             <div
               key={v.title}
-              className={`bg-card/10 backdrop-blur-sm border border-primary-foreground/20 rounded-lg p-6 text-center hover:bg-card/20 hover:-translate-y-2 group transition-all duration-500 ${
+              className={`group bg-card/10 backdrop-blur-sm border border-primary-foreground/20 rounded-lg p-6 text-center hover:bg-card/20 hover:-translate-y-3 hover:border-primary/50 transition-all duration-500 ${
                 cardsAnim.isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"
               }`}
               style={{ transitionDelay: cardsAnim.isVisible ? `${i * 120}ms` : "0ms" }}
             >
-              <div className="w-12 h-12 rounded-full bg-primary/20 flex items-center justify-center mx-auto mb-4 group-hover:scale-110 group-hover:bg-primary transition-all duration-300">
+              <div className="w-12 h-12 rounded-full bg-primary/20 flex items-center justify-center mx-auto mb-4 group-hover:scale-110 group-hover:bg-primary group-hover:animate-glow-pulse transition-all duration-300">
                 <v.icon className="text-primary-foreground group-hover:text-primary-foreground transition-colors duration-300" size={22} />
               </div>
               <h3 className="font-display text-lg font-semibold text-primary-foreground mb-2">{v.title}</h3>
