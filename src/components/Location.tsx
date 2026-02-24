@@ -8,12 +8,10 @@ const Location = () => {
 
   return (
     <section id="localizacao" className="relative py-20 overflow-hidden">
-      <img
-        src={bgLocation}
-        alt=""
+      <div
+        className="absolute inset-0 bg-cover bg-center bg-fixed"
+        style={{ backgroundImage: `url(${bgLocation})` }}
         aria-hidden="true"
-        className="absolute inset-0 w-full h-full object-cover"
-        loading="lazy"
       />
       <div className="absolute inset-0 bg-background/92" />
       <div className="relative z-10 container mx-auto px-4">
