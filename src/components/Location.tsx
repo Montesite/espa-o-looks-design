@@ -47,10 +47,12 @@ const Location = () => {
                 icon: Clock,
                 title: "Horário de funcionamento",
                 content: (
-                  <>
-                    <p className="text-foreground">Segunda a sexta: 13:00 às 17:30</p>
-                    <p className="text-foreground">Sábado: 09:00 às 13:00</p>
-                  </>
+                  <div className="space-y-1 text-foreground text-sm">
+                    <p><span className="font-medium">Domingo:</span> Fechada</p>
+                    <p><span className="font-medium">Segunda a Quinta:</span> 08:30–12:00 / 13:00–17:00</p>
+                    <p><span className="font-medium">Sexta:</span> 08:00–12:00 / 13:00–17:30</p>
+                    <p><span className="font-medium">Sábado:</span> 09:00–13:00</p>
+                  </div>
                 ),
               },
               {
